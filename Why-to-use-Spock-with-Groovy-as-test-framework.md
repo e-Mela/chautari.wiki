@@ -8,15 +8,15 @@ Sometimes when writing JUnit a test, we might notice there isn't an expressive w
 
 Spock addresses this problem with blocks. Blocks are a Spock native way of breaking up the phases of our test using labels. They give us labels for given when then and more:
 
-**1. Setup (Aliased by Given) ** – Here we perform any setup needed before a test is run. This is an implicit block, with code not in any block at all becoming part of it
+**1. Setup (Aliased by Given)** – Here we perform any setup needed before a test is run. This is an implicit block, with code not in any block at all becoming part of it
 
-**2. When ** – This is where we provide a stimulus to what is under test. In other words, where we invoke our method under test
+**2. When** – This is where we provide a stimulus to what is under test. In other words, where we invoke our method under test
 
 **3. Then** – This is where the assertions belong. In Spock, these are evaluated as plain boolean assertions, which will be covered later
 
-**4. Expect ** – This is a way of performing our stimulus and assertion within the same block. Depending on what we find more expressive, we may or may not choose to use this block
+**4. Expect** – This is a way of performing our stimulus and assertion within the same block. Depending on what we find more expressive, we may or may not choose to use this block
 
-**5. Cleanup ** – Here we tear down any test dependency resources which would otherwise be left behind. For example, we might want to remove any files from the file system or remove test data written to a database
+**5. Cleanup** – Here we tear down any test dependency resources which would otherwise be left behind. For example, we might want to remove any files from the file system or remove test data written to a database
 
 @Test
 def 'test definition goes here '() {
