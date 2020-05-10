@@ -22,13 +22,16 @@ Spock addresses this problem with blocks. Blocks are a Spock native way of break
 def 'test definition goes here '() {
 
    given:
+
    int first = 2;
    int second = 4;
  
    when:
+
    int result = 2 + 2;
  
    then:
+
    assertTrue(result == 4)
 }
 
