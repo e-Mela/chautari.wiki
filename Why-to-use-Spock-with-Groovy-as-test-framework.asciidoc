@@ -35,6 +35,7 @@ def 'test definition goes here '() {
 ## Data Tables
 
 @Unroll
+
 def "numbers to the power of two"(int a, int b, int c) {
 
   expect:
