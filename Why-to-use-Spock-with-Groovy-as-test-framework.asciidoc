@@ -32,11 +32,9 @@ def 'test definition goes here '() {
    assertTrue(result == 4)
 }
 
-
-Failure Context
-Test Readability 
 Data Tables
 
+@Unroll
 def "numbers to the power of two"(int a, int b, int c) {
 
   expect:
@@ -50,4 +48,38 @@ def "numbers to the power of two"(int a, int b, int c) {
   }
 
 
-Built-in Mocking
+Built-in Mocking:
+
+Spock has it's own mocking framework, making use of interesting concepts brought to the JVM by Groovy. First, let's instantiate a Mock:
+def paymentGateway = Mock(PaymentGateway)
+
+We can also configure methods called on our mock to respond in a certain way to different arguments. Let's try getting our PaymentGateway mock to return true when we make a payment of 20:
+
+paymentGateway.makePayment(20) >> true
+
+If we stopped caring about our method argument and always wanted to return true, we could just use an underscore:
+paymentGateway.makePayment(_) >> true
+
+If we wanted to alternate between different responses, we could provide a list, for which each element will be returned in sequence:
+
+paymentGateway.makePayment(_) >>> [true, true, false, true]
+
+
+Verification:
+
+Another thing we might want to do with mocks is assert that various methods were called on them with expected parameters. In other words, we ought to verify interactions with our mocks.
+
+A typical use case for verification would be if a method on our mock had a void return type. In this case, by there being no result for us to operate on, there's no inferred behavior for us to test via the method under test. Generally, if something was returned, then the method under test could operate on it, and it's the result of that operation would be what we assert.
+
+def "Should verify notify was called"() {
+    given:
+        def notifier = Mock(Notifier)
+ 
+    when:
+        notifier.notify('foo')
+ 
+    then:
+        1 * notifier.notify('foo')
+}
+
+
