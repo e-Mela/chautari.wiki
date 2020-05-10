@@ -20,14 +20,15 @@ Spock addresses this problem with blocks. Blocks are a Spock native way of break
 
 @Test
 def 'test definition goes here '() {
-   // Given
+
+   given:
    int first = 2;
    int second = 4;
  
-   // When
+   when:
    int result = 2 + 2;
  
-   // Then
+   then:
    assertTrue(result == 4)
 }
 
