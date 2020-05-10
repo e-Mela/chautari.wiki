@@ -32,7 +32,7 @@ def 'test definition goes here '() {
    assertTrue(result == 4)
 }
 
-Data Tables
+## Data Tables
 
 @Unroll
 def "numbers to the power of two"(int a, int b, int c) {
@@ -48,7 +48,7 @@ def "numbers to the power of two"(int a, int b, int c) {
   }
 
 
-Built-in Mocking:
+## Built-in Mocking:
 
 Spock has it's own mocking framework, making use of interesting concepts brought to the JVM by Groovy. First, let's instantiate a Mock:
 def paymentGateway = Mock(PaymentGateway)
@@ -65,7 +65,7 @@ If we wanted to alternate between different responses, we could provide a list, 
 paymentGateway.makePayment(_) >>> [true, true, false, true]
 
 
-Verification:
+## Verification:
 
 Another thing we might want to do with mocks is assert that various methods were called on them with expected parameters. In other words, we ought to verify interactions with our mocks.
 
