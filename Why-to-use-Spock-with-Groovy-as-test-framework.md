@@ -2,7 +2,7 @@ Spock with Groovy, why should we use:
 
 Spock is the newcomer in the test arena. The king of the arena is of course JUnit. Even though JUnit has served us well for the last 15 years, its age is starting to show. Spock comes with several fresh ideas that vastly improve unit testing.
 
-Test Structure
+## Test Structure
 
 Sometimes when writing JUnit a test, we might notice there isn't an expressive way of breaking it up into parts. For example, if we were following behavior driven development, we might end up denoting the given when then parts using comments:
 
