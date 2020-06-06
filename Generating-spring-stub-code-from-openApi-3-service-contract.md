@@ -44,3 +44,8 @@ wget -O openapi-generator.jar https://repo1.maven.org/maven2/org/openapitools/op
 ![CodeGen](https://github.com/e-Mela/chautari/blob/master/code-gen-intellij.gif)
  
 Lastly, copy generated models and interfaces into the project from `tmp` folder.
+
+Reference: 
+* OpenAPI: https://www.openapis.org/
+* OpenAPI Specification: https://swagger.io/docs/specification/about/
+* OpenAPI generator : https://openapi-generator.tech/
